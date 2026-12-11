@@ -17,3 +17,4 @@ uvicorn app.main:app --reload
 
 - `GET /api/tasks` — получить список задач.
 - `POST /api/tasks` — добавить задачу, JSON: `{"title": "Прочитать документацию"}`.
+## hash change test ##
