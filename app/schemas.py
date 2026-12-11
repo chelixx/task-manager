@@ -1,18 +1,15 @@
 from pydantic import BaseModel, Field
+from app.constants import MIN_TITLE_LENGTH, MAX_TITLE_LENGTH
 
 
 class TaskCreate(BaseModel):
-    """Модель для создания новой задачи."""
-
     title: str = Field(
-        min_length=1,
-        max_length=120,
-        description="Название задачи"
+        min_length=MIN_TITLE_LENGTH,
+        max_length=MAX_TITLE_LENGTH
     )
 
-class TaskResponse(BaseModel):
-    """Модель ответа с информацией о задаче."""
 
+class TaskResponse(BaseModel):
     id: int
     title: str
     completed: bool
