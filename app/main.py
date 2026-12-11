@@ -5,6 +5,11 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from app.config import APP_TITLE, APP_VERSION, STATIC_DIR
+from app.schemas import TaskCreate, TaskResponse
+from app.storage import InMemoryTaskStorage
+from app.utils import normalize_title
+
 from app.health import router as health_router
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,17 +29,23 @@ def create_app() -> FastAPI:
     def list_tasks():
         return tasks
 
-    @app.post("/api/tasks", status_code=201)
+        @app.post(
+        "/api/tasks",
+        status_code=201,
+        response_model=TaskResponse
+    )
     def create_task(payload: TaskCreate):
-        nonlocal next_id
-        title = payload.title.strip()
-        if not title:
-            raise HTTPException(status_code=422, detail="Название задачи не может быть пустым")
+        """Создание новой задачи."""
 
-        task = {"id": next_id, "title": title, "completed": False}
-        next_id += 1
-        tasks.append(task)
-        return task
+        try:
+            title = normalize_title(payload.title)
+        except ValueError as error:
+            raise HTTPException(
+                status_code=422,
+                detail=str(error)
+            ) from error
+
+        return task_storage.create(title)
 
     @app.get("/")
     def index():
