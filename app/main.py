@@ -5,6 +5,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from app.health import router as health_router
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -14,6 +16,7 @@ class TaskCreate(BaseModel):
 
 def create_app() -> FastAPI:
     app = FastAPI(title="Taskboard", version="0.1.0")
+    app.include_router(health_router)
     tasks: list[dict] = []
     next_id = 1
 
@@ -42,3 +45,5 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
+
