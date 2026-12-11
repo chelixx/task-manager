@@ -10,3 +10,9 @@ class TaskCreate(BaseModel):
         description="Название задачи"
     )
 
+class TaskResponse(BaseModel):
+    """Модель ответа с информацией о задаче."""
+
+    id: int
+    title: str
+    completed: bool
